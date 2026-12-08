@@ -1,0 +1,29 @@
+GET http://127.0.0.1:8000/api/usuario
+
+### Guardar
+POST http://127.0.0.1:8000/api/usuario
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "pedro",
+    "email": "pedro@mail.com",
+    "password": "pedro54321"
+}
+
+### Mostrar
+GET http://127.0.0.1:8000/api/usuario/2
+
+### Modificar
+PUT http://127.0.0.1:8000/api/usuario/2
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "juan MOD",
+  "email": "juan.mod@mail.com",
+  "password": "juan54321"
+}
+
+### Eliminar
+DELETE http://127.0.0.1:8000/api/usuario/4
