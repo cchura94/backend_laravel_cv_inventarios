@@ -1,10 +1,11 @@
 GET http://127.0.0.1:8000/api/usuario
+Authorization: Bearer 1|xbXcmCcNDJBl2Ri4E8YkHtp4JvnYpiMETF7y8GUsfb0954f4
 
 ### Guardar
 POST http://127.0.0.1:8000/api/usuario
 Content-Type: application/json
 Accept: application/json
-
+Authorization: Bearer 1|xbXcmCcNDJBl2Ri4E8YkHtp4JvnYpiMETF7y8GUsfb0954f4
 {
     "name": "pedro",
     "email": "pedro@mail.com",
@@ -12,7 +13,8 @@ Accept: application/json
 }
 
 ### Mostrar
-GET http://127.0.0.1:8000/api/usuario/2
+GET http://127.0.0.1:8000/api/usuario/5
+Authorization: Bearer 6|xiGX1uESKXKGqjT1EnfUlRjXSeIQXK8eHmyb7HCWc128b5e0
 
 ### Modificar
 PUT http://127.0.0.1:8000/api/usuario/2

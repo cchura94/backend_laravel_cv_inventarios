@@ -3,15 +3,24 @@ Content-Type: application/json
 Accept: application/json
 
 {
-    "email": "ana@mail.com",
-    "password": "ana54321"
+    "email": "test@mail.com",
+    "password": "test54321"
 }
 
+### guardar
+POST http://127.0.0.1:8000/api/v1/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Test test",
+    "email": "test@mail.com",
+    "password": "test54321"
+}
 ### Mi Pefile
 GET http://127.0.0.1:8000/api/v1/auth/profile
 Accept: application/json
-Authorization: Bearer 5|iYLIhGcsfhhxbRePtc6dBNaIHWLxy4i4qVXUKL8r1c370ec4
-
+Authorization: Bearer 6|xiGX1uESKXKGqjT1EnfUlRjXSeIQXK8eHmyb7HCWc128b5e0
 ### 
 POST http://127.0.0.1:8000/api/v1/auth/logout
 Accept: application/json

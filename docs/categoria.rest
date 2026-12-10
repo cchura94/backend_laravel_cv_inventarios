@@ -1,0 +1,18 @@
+GET http://127.0.0.1:8000/api/categoria
+Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
+
+###Guardar Categoria
+POST http://127.0.0.1:8000/api/categoria
+Content-Type: application/json
+Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
+
+{
+    "nombre": "ROPA",
+    "descripcion": "SIN DET",
+    "observacion": "sin OBS"
+}
+
+### 
+
+GET http://127.0.0.1:8000/api/categoria/3
+Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
