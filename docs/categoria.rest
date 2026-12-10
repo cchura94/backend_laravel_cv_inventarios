@@ -1,18 +1,34 @@
 GET http://127.0.0.1:8000/api/categoria
-Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
+Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
 
 ###Guardar Categoria
 POST http://127.0.0.1:8000/api/categoria
 Content-Type: application/json
-Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
+Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
 
 {
-    "nombre": "ROPA",
-    "descripcion": "SIN DET",
-    "observacion": "sin OBS"
+    "nombre": "MUEBLES",
+    "descripcion": "Muebles de madera",
+    "observacion": "NINGUNO"
 }
 
 ### 
 
-GET http://127.0.0.1:8000/api/categoria/3
-Authorization: Bearer 1|CNGeEpUFT9E56p4U5UW71JPsJUEuaZIqQsowVBGw09f812bf
+GET http://127.0.0.1:8000/api/categoria/1
+Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
+
+### modificar
+PUT http://127.0.0.1:8000/api/categoria/2
+Content-Type: application/json
+Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
+
+{
+    "nombre": "JUGUETES",
+    "descripcion": "JUGUETES PARA NIÑOS",
+    "observacion": "NINGUNO"
+}
+
+### Eliminar
+DELETE http://127.0.0.1:8000/api/categoria/4
+Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
+

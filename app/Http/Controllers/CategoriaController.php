@@ -43,6 +43,9 @@ class CategoriaController extends Controller
     public function update(Request $request, string $id)
     {
         // modificar
+        DB::update("Update categorias set nombre='$request->nombre', descripcion='$request->descripcion', observacion='$request->observacion' where id=$id");
+        return response()-> json(["mensaje" => "Categoria actualizada"]);
+
     }
 
     /**
@@ -51,5 +54,8 @@ class CategoriaController extends Controller
     public function destroy(string $id)
     {
         // eliminar
+        DB::delete("DELETE FROM categorias where id=$id");
+        return response()-> json(["mensaje" => "Categoria eliminada"]);
+
     }
 }
