@@ -1,0 +1,10 @@
+php artisan make:model Categoria
+
+php artisan make:model Producto -m
+php artisan make:model Sucursal -m
+php artisan make:model Almacen -m
+php artisan make:model Clienteproveedor -m
+php artisan make:model Nota -m
+
+php artisan make:migration create_inventarios_table
+php artisan make:migration create_movimientos_table
