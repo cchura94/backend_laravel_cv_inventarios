@@ -1,0 +1,31 @@
+GET http://localhost:8000/api/role
+Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+
+### Guardar
+POST http://localhost:8000/api/role
+Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+Content-Type: application/json
+
+{
+    "nombre": "GERENTE"
+}
+
+### busqueda 
+### Guardar
+
+GET http://localhost:8000/api/role/1
+Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+
+### modificar
+PUT http://localhost:8000/api/role/1
+Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+
+
+{
+  "nombre": "ADMIN",
+  "descripcion": "prueba monificado"
+}
+
+### eliminar
+DELETE http://localhost:8000/api/role/2
+Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243

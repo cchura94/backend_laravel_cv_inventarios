@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('clienteproveedors', function (Blueprint $table) {
             $table->id();
+            $table->string("tipo", 20)->default("CLIENTE");
+            $table->string("razon_social")->nullable();
+            $table->string("nombre_completo")->nullable();
+            $table->string("nro_identificacion")->nullable();
+            $table->string("telefono", 30)->nullable();
+            $table->string("correo", 250)->nullable();
+            $table->boolean("estado")->default(true);
             $table->timestamps();
         });
     }

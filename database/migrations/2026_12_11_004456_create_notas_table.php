@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('notas', function (Blueprint $table) {
             $table->id();
+            $table->string("tipo_nota")->default("VENTA");
+            $table->dateTime("fecha");
+            $table->bigInteger("clienteproveedor_id")->unsigned();
+            $table->bigInteger("user_id")->unsigned();
+            $table->text("observaciones")->nullable();
+
+            $table->foreign("clienteproveedor_id")->references("id")->on("clienteproveedors");
+            $table->foreign("user_id")->references("id")->on("users");
+
             $table->timestamps();
         });
     }

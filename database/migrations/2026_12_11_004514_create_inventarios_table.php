@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('inventarios', function (Blueprint $table) {
             $table->id();
+            $table->integer("cantidad_actual")->default(0);
+            $table->dateTime("fecha_actualizacion");
+            $table->bigInteger("almacen_id")->unsigned();
+            $table->bigInteger("producto_id")->unsigned();
+
+            $table->foreign("almacen_id")->references("id")->on("almacens");
+            $table->foreign("producto_id")->references("id")->on("productos");
             $table->timestamps();
         });
     }
