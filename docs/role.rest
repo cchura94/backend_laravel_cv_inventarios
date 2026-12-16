@@ -1,31 +1,30 @@
 GET http://localhost:8000/api/role
-Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+Authorization: Bearer 2|tJZgRgrJtlAEXFAZQJ1d0oX3sa7DWjHFHoCVD6Jz3721df9c
 
 ### Guardar
 POST http://localhost:8000/api/role
-Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+Authorization: Bearer 2|tJZgRgrJtlAEXFAZQJ1d0oX3sa7DWjHFHoCVD6Jz3721df9c
 Content-Type: application/json
 
 {
-    "nombre": "GERENTE"
+    "nombre": "VENDEDOR"
 }
 
-### busqueda 
-### Guardar
+### busqueda por id
 
-GET http://localhost:8000/api/role/1
-Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+GET http://localhost:8000/api/role/4
+Authorization: Bearer 2|tJZgRgrJtlAEXFAZQJ1d0oX3sa7DWjHFHoCVD6Jz3721df9c
 
 ### modificar
 PUT http://localhost:8000/api/role/1
-Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
-
+Content-Type: application/json
+Authorization: Bearer 2|tJZgRgrJtlAEXFAZQJ1d0oX3sa7DWjHFHoCVD6Jz3721df9c
 
 {
   "nombre": "ADMIN",
-  "descripcion": "prueba monificado"
+  "descripcion": "control total"
 }
 
 ### eliminar
-DELETE http://localhost:8000/api/role/2
-Authorization: Bearer 1|Sa1QlornjuL97CThN5gyQel7m9R7fZBh8xwKJaRq047a5243
+DELETE http://localhost:8000/api/role/5
+Authorization: Bearer 2|tJZgRgrJtlAEXFAZQJ1d0oX3sa7DWjHFHoCVD6Jz3721df9c

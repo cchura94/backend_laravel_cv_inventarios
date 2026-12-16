@@ -1,0 +1,40 @@
+GET http://127.0.0.1:8000/api/sucursal
+Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8
+
+### guardar
+POST http://127.0.0.1:8000/api/sucursal
+Content-Type: application/json
+Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8
+
+{
+    "nombre": "Sucursal Central",
+    "direccion": "Av 123 Zona ABC",
+    "telefono": "84555454",
+    "ciudad": "La Paz"    
+    
+}
+
+### Mostrar
+GET http://127.0.0.1:8000/api/sucursal/2
+Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8
+
+### modificar
+
+PUT http://127.0.0.1:8000/api/sucursal/2
+Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8
+Content-Type: application/json
+
+{
+    "id": 2,
+    "nombre": "Sucursal Central",
+    "direccion": "Av Sur Zona CBA",
+    "telefono": "84555454",
+    "ciudad": "La Paz",
+    "created_at": "2026-12-16T00:38:25.000000Z",
+    "updated_at": "2026-12-16T00:38:25.000000Z"
+  }
+
+###
+
+DELETE http://127.0.0.1:8000/api/sucursal/2
+Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8

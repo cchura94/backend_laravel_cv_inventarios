@@ -28,6 +28,9 @@ class RoleController extends Controller
         ]);
 
         DB::table("roles")->insert($request->all());
+
+        return response()->json(["mensaje" => "Role Registrado"]);
+
     }
 
     /**
@@ -49,7 +52,7 @@ class RoleController extends Controller
             "nombre" => $request->nombre
         ]);
 
-        return response()->json();
+        return response()->json(["mensaje" => "Role Actualizado"]);
 
     }
 
@@ -58,10 +61,11 @@ class RoleController extends Controller
      */
     public function destroy(string $id)
     {
-        $role = DB::table("roles")->where("id", $id)->first();
 
         DB::table("roles")->where("id", $id)
         ->delete();
+
+        return response()->json(["mensaje" => "Role Eliminado"]);
         
     }
 }
