@@ -1,14 +1,14 @@
 GET http://127.0.0.1:8000/api/categoria
-Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
 
 ###Guardar Categoria
 POST http://127.0.0.1:8000/api/categoria
 Content-Type: application/json
-Authorization: Bearer 2|vUpkVpg5yDoN4GPsn2Xt2BUKKHE70vC90Hd8sDc42608a892
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
 
 {
-    "nombre": "MUEBLES",
-    "descripcion": "Muebles de madera",
+    "nombre": "ELECTRONICOS",
+    "descripcion": "electronicos para PC",
     "observacion": "NINGUNO"
 }
 

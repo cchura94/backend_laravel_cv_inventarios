@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SucursalController;
 use Illuminate\Http\Request;
@@ -30,6 +31,8 @@ Route::prefix('/v1/auth')->group(function(){
 
 Route::middleware('auth:sanctum')->group(function(){
 
+    Route::post("producto/{id}/actualizar-imagen", [ProductoController::class, "funSubirImagen"]);
+
     // CRUD Usuario
     Route::get("/usuario", [UsuarioController::class, "funListar"]);
     Route::post("/usuario", [UsuarioController::class, "funGuardar"]);
@@ -41,6 +44,7 @@ Route::middleware('auth:sanctum')->group(function(){
 
     Route::apiResource("/role", RoleController::class);
     Route::apiResource("/sucursal", SucursalController::class);
+    Route::apiResource("/producto", ProductoController::class);
 
 });
 

@@ -1,0 +1,38 @@
+GET http://127.0.0.1:8000/api/producto?page=1&limit=3&search=
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
+
+### guardar
+POST http://127.0.0.1:8000/api/producto
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
+Content-Type: application/json
+
+{
+    "nombre": "Tablet Samsung",
+    "descripcion": "Tablet nuevo",
+    "marca": "ABC",
+    "categoria_id": 2,
+    "precio_venta_actual": 3359,
+    "estado": true
+}
+
+### Mostrar por id
+GET http://127.0.0.1:8000/api/producto/2
+
+
+### modificar por id
+PUT http://127.0.0.1:8000/api/producto/2
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
+Content-Type: application/json
+
+{
+    "nombre": "MONITOR ASUS ACTUALIZADO",
+    "descripcion": "Monitor nuevo",
+    "marca": "ABC",
+    "categoria_id": 2,
+    "precio_venta_actual": 2359,
+    "estado": true
+}
+
+### delete
+DELETE  http://127.0.0.1:8000/api/producto/2
+Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
