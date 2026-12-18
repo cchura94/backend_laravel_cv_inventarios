@@ -1,5 +1,5 @@
 GET http://127.0.0.1:8000/api/sucursal
-Authorization: Bearer 3|bBDY2fheMK4rXwv8ePIxJ5hJV8dSVpvhfIp4drrT0ab563f8
+Authorization: Bearer 8|yZsSxxXzHEhI2tf8ra7PzexLTxG3Cg3Tp7sh2vbae60f94f1
 
 ### guardar
 POST http://127.0.0.1:8000/api/sucursal

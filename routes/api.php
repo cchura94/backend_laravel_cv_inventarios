@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlmacenController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ProductoController;
@@ -40,11 +41,13 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::put("/usuario/{id}", [UsuarioController::class, "funModificar"]);
     Route::delete("/usuario/{id}", [UsuarioController::class, "funEliminar"]);
 
+
     Route::apiResource("/categoria", CategoriaController::class );
 
     Route::apiResource("/role", RoleController::class);
     Route::apiResource("/sucursal", SucursalController::class);
     Route::apiResource("/producto", ProductoController::class);
+    Route::apiResource("/almacen", AlmacenController::class);
 
 });
 
