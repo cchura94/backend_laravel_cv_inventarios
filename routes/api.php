@@ -29,8 +29,11 @@ Route::prefix('/v1/auth')->group(function(){
     });
 });
 
+Route::get("producto/lista-reporte-pdf", [ProductoController::class, "funGenerarReporteListaPDF"]);
 
 Route::middleware('auth:sanctum')->group(function(){
+
+    // REPORTE PDF LISTA PRODUCTOS
 
     Route::post("producto/{id}/actualizar-imagen", [ProductoController::class, "funSubirImagen"]);
 

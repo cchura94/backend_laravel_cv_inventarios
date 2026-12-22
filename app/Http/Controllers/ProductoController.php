@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Producto;
 use Illuminate\Http\Request;
+    use Barryvdh\DomPDF\Facade\Pdf;
+
 
 class ProductoController extends Controller
 {
@@ -96,5 +98,13 @@ class ProductoController extends Controller
             $prod->imagen = "imagenes/". $direccion_url;
             $prod->update();
         }
+    }
+
+    public function funGenerarReporteListaPDF(){
+
+        $productos = Producto::get();
+
+        $pdf = Pdf::loadView('pdf.lista-productos', ["data" => $productos]);
+        return $pdf->download('lista-productos.pdf');
     }
 }
