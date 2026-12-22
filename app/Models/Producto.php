@@ -11,7 +11,9 @@ class Producto extends Model
     } 
 
     public function almacenes(){
-        $this->belongsToMany(Almacen::class);
+        $this->belongsToMany(Almacen::class, "inventarios")
+                    ->withPivot(['cantidad_actual', 'fecha_actualizacion'])
+                    ->withTimestamps();
     }
 
 

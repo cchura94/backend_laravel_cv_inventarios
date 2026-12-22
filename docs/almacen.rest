@@ -1,6 +1,6 @@
 ### Listar almacenes
-GET http://127.0.0.1:8000/api/almacen
-Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
+GET http://127.0.0.1:8000/api/almacen?sucursal_id=
+Authorization: Bearer 11|FJicPWdQIVE55O5nvkjiTlM2CCECYTdOfIAR6JA2f603bea0
 
 Accept: application/json
 ###
@@ -25,16 +25,17 @@ Authorization: Bearer 8|yZsSxxXzHEhI2tf8ra7PzexLTxG3Cg3Tp7sh2vbae60f94f1
 ###
 
 ### Modificar almacén
-PUT http://127.0.0.1:8000/api/almacen/1
+PUT http://127.0.0.1:8000/api/almacen/11
 Content-Type: application/json
-Authorization: Bearer 7|8I1zAkUupb83VrmbLcUFwC0jqOjRGSKjb2oLVgz11690d17
+Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
+
 
 {
-    "nombre": "Almacen Central Actualizado",
-    "codigo": "ALM002",
-    "descripcion": "Almacen principal actualizado",
-    "sucursal_id": 2
-}
+    "nombre": "ALM SEC",
+    "codigo": "ALM004",
+    "descripcion": "Almacen Secundario de productos",
+    "sucursal_id": 3
+  }
 
 ###
 

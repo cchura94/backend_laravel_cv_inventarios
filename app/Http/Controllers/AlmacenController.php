@@ -10,8 +10,12 @@ class AlmacenController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+    public function index(Request $request)
+    {   
+        if(isset($request->sucursal_id)){
+            $almacenes = Almacen::where('sucursal_id' ,'=', $request->sucursal_id)->with('sucursal')->get();
+            return response()->json($almacenes);
+        }
         $almacenes = Almacen::with('sucursal')->get();
         return response()->json($almacenes);
     }
