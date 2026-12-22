@@ -1,20 +1,20 @@
 ### Listar almacenes
 GET http://127.0.0.1:8000/api/almacen
-Authorization: Bearer Authorization: Bearer 8|yZsSxxXzHEhI2tf8ra7PzexLTxG3Cg3Tp7sh2vbae60f94f1
+Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
 
 Accept: application/json
 ###
 
 ### Guardar almacén
 POST http://127.0.0.1:8000/api/almacen
-Authorization: Bearer 8|yZsSxxXzHEhI2tf8ra7PzexLTxG3Cg3Tp7sh2vbae60f94f1
+Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
 Content-Type: application/json
 
 {
-    "nombre": "nota",
-    "codigo": "ALM001",
-    "descripcion": "Almacen principal de productos",
-    "sucursal_id": 3
+    "nombre": "ALM-FRIO",
+    "codigo": "ALM005",
+    "descripcion": "Almacen refrigerado 005",
+    "sucursal_id": 5
 }
 
 

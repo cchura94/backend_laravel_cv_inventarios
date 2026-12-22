@@ -12,7 +12,7 @@ class AlmacenController extends Controller
      */
     public function index()
     {
-        $almacenes = Almacen::get();
+        $almacenes = Almacen::with('sucursal')->get();
         return response()->json($almacenes);
     }
 

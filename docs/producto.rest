@@ -1,5 +1,5 @@
 GET http://127.0.0.1:8000/api/producto?page=1&limit=3&search=
-Authorization: Bearer 6|fgKl9fWUMsvnW9fKPO98TN0OQguJMrF4DzF3pN3f52ee97d6
+Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
 
 ### guardar
 POST http://127.0.0.1:8000/api/producto
@@ -16,7 +16,9 @@ Content-Type: application/json
 }
 
 ### Mostrar por id
-GET http://127.0.0.1:8000/api/producto/2
+GET http://127.0.0.1:8000/api/producto/3
+Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
+
 
 
 ### modificar por id

@@ -12,7 +12,7 @@ class SucursalController extends Controller
      */
     public function index()
     {
-        $sucursales = Sucursal::get();
+        $sucursales = Sucursal::with('almacenes')->get();
         return response()->json($sucursales);
     }
 
@@ -36,7 +36,7 @@ class SucursalController extends Controller
         $suc->ciudad = $request->ciudad;
         $suc->save();
         
-        return response()->json(["Sucursal registrado"]);
+        return response()->json(["mensaje" => "Sucursal registrado"], 201);
 
     }
 
@@ -46,6 +46,9 @@ class SucursalController extends Controller
     public function show(string $id)
     {
         $suc = Sucursal::find($id);
+        if(!isset($suc)){
+            return response()->json(["mensaje" => "Sucursal no encontrado"], 404);
+        }
 
         return response()->json($suc);
     }
