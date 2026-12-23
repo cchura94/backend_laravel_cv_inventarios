@@ -1,0 +1,19 @@
+GET http://127.0.0.1:8000/api/nota
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer 12|7z7XPcSw7QWH0yJfrT0NrHR5C4XWrQSPyQpQSL1d7c1c9dad
+
+### 
+POST http://127.0.0.1:8000/api/nota
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer 12|7z7XPcSw7QWH0yJfrT0NrHR5C4XWrQSPyQpQSL1d7c1c9dad
+
+{
+    "tipo_nota": "compra",
+    "clienteproveedor_id": 1,
+    "movimientos": [
+        {"producto_id": 1, "almacen_id": 12, "cantidad": 6, "tipo_movimiento": "ingreso", "precio_unitario": 150, "observaciones": "NINGUNO"}
+    ]
+}
+

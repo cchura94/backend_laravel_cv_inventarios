@@ -1,5 +1,5 @@
 GET http://127.0.0.1:8000/api/producto?page=1&limit=3&search=
-Authorization: Bearer 10|oVkpVIz9RcLySeXgl8G8fo2CvqkZCVNPJPAVxJxqde3f98bb
+Authorization: Bearer 12|7z7XPcSw7QWH0yJfrT0NrHR5C4XWrQSPyQpQSL1d7c1c9dad
 
 ### guardar
 POST http://127.0.0.1:8000/api/producto
