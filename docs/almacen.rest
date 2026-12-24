@@ -1,6 +1,6 @@
 ### Listar almacenes
 GET http://127.0.0.1:8000/api/almacen?sucursal_id=
-Authorization: Bearer 11|FJicPWdQIVE55O5nvkjiTlM2CCECYTdOfIAR6JA2f603bea0
+Authorization: Bearer 13|fZc9lzoLCHphYb4qX1BxE0OF9370V8mB7Ohu4rRef1f02768
 
 Accept: application/json
 ###

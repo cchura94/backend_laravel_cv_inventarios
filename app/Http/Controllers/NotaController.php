@@ -69,6 +69,7 @@ class NotaController extends Controller
                         throw new \Exception("No hay stok para salida en este almacen y producto");
                     }
 
+                    // 
                     DB::table("inventarios")->insert([
                         "almacen_id" => $mov["almacen_id"],
                         "producto_id" => $mov["producto_id"],
@@ -81,7 +82,7 @@ class NotaController extends Controller
 
                     if($mov["tipo_movimiento"] === 'ingreso' || $mov['tipo_movimiento']=== 'devolucion'){
                         $nuevaCantidad = $nuevaCantidad + $mov["cantidad"];
-                    }elseif($mov["tipo_movimiento"] === 'ingreso'){
+                    }elseif($mov["tipo_movimiento"] === 'salida'){
                         // verificar la existencia de Producto
                         if($pivot->cantidad_actual < $mov['cantidad']){
                             throw new \Exception("Stock insuficiente en salida");                            

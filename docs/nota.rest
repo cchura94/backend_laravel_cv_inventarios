@@ -1,19 +1,36 @@
 GET http://127.0.0.1:8000/api/nota
 Accept: application/json
 Content-Type: application/json
-Authorization: Bearer 12|7z7XPcSw7QWH0yJfrT0NrHR5C4XWrQSPyQpQSL1d7c1c9dad
+Authorization: Bearer 13|fZc9lzoLCHphYb4qX1BxE0OF9370V8mB7Ohu4rRef1f02768
 
-### 
+### Compra
 POST http://127.0.0.1:8000/api/nota
 Accept: application/json
 Content-Type: application/json
-Authorization: Bearer 12|7z7XPcSw7QWH0yJfrT0NrHR5C4XWrQSPyQpQSL1d7c1c9dad
+Authorization: Bearer 13|fZc9lzoLCHphYb4qX1BxE0OF9370V8mB7Ohu4rRef1f02768
 
 {
     "tipo_nota": "compra",
     "clienteproveedor_id": 1,
     "movimientos": [
-        {"producto_id": 1, "almacen_id": 12, "cantidad": 6, "tipo_movimiento": "ingreso", "precio_unitario": 150, "observaciones": "NINGUNO"}
+        {"producto_id": 1, "almacen_id": 11, "cantidad": 10, "tipo_movimiento": "ingreso", "precio_unitario": 150, "observaciones": "NINGUNO"},
+        {"producto_id": 4, "almacen_id": 12, "cantidad": 20, "tipo_movimiento": "ingreso", "precio_unitario": 500, "observaciones": "NINGUNO"}
+    ]
+}
+
+
+### ventas
+POST http://127.0.0.1:8000/api/nota
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer 13|fZc9lzoLCHphYb4qX1BxE0OF9370V8mB7Ohu4rRef1f02768
+
+{
+    "tipo_nota": "venta",
+    "clienteproveedor_id": 1,
+    "movimientos": [
+        {"producto_id": 1, "almacen_id": 12, "cantidad": 5, "tipo_movimiento": "salida", "precio_unitario": 250, "observaciones": "NINGUNO"},
+        {"producto_id": 4, "almacen_id": 12, "cantidad": 10, "tipo_movimiento": "salida", "precio_unitario": 300, "observaciones": "NINGUNO"}
     ]
 }
 
