@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlmacenController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ClienteproveedorController;
 use App\Http\Controllers\NotaController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\RoleController;
@@ -54,6 +55,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::apiResource("/almacen", AlmacenController::class);
 
     Route::apiResource("/nota", NotaController::class);
+    Route::apiResource("/clienteproveedor", ClienteproveedorController::class);
 
 });
 
