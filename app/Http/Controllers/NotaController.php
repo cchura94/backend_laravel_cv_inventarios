@@ -6,6 +6,8 @@ use App\Models\Nota;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Barryvdh\DomPDF\Facade\Pdf;
+
 
 class NotaController extends Controller
 {
@@ -320,5 +322,19 @@ class NotaController extends Controller
                 "cantidad_actual" => $nuevaCantidad,
                 "fecha_actualizacion" => date("Y-m-d H:i:s"),
             ]);
+    }
+
+    public function funGenerarReporteNotaPDF($id){
+        
+  
+         $nota = Nota::with(["clienteproveedor", "user", "movimientos"])->find($id);
+
+        if (!$nota) {
+            return response()->json(["mensaje" => "Nota no encontrada"], 404);
+        }
+
+
+        $pdf = Pdf::loadView('pdf.recibo-nota', ["data" => $nota]);
+        return $pdf->download('recibo-nota.pdf');
     }
 }

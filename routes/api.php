@@ -31,6 +31,7 @@ Route::prefix('/v1/auth')->group(function(){
     });
 });
 
+Route::get("nota/{id}/generar-pdf", [NotaController::class, "funGenerarReporteNotaPDF"]);
 Route::get("producto/lista-reporte-pdf", [ProductoController::class, "funGenerarReporteListaPDF"]);
 
 Route::middleware('auth:sanctum')->group(function(){
