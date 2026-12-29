@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Blumbit | Sistema de Inventarios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [x-cloak]{display:none!important}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc}
+    .sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:.75rem;color:#cbd5e1;font-size:.875rem;transition:.18s}
+    .sidebar-link:hover,.sidebar-link.active{background:#1e293b;color:#fff}
+    .sidebar-link.active{box-shadow:inset 3px 0 #38bdf8}
+    .field{width:100%;border:1px solid #cbd5e1;border-radius:.65rem;padding:.65rem .8rem;background:#fff;outline:none;font-size:.875rem}
+    .field:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px #0ea5e920}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.65rem;padding:.65rem .9rem;font-size:.875rem;font-weight:600;transition:.18s}
+    .btn-primary{background:#0284c7;color:white}.btn-primary:hover{background:#0369a1}
+    .btn-soft{background:#e0f2fe;color:#075985}.btn-soft:hover{background:#bae6fd}
+    .btn-danger{background:#fee2e2;color:#b91c1c}.btn-danger:hover{background:#fecaca}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;white-space:nowrap}
+    th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#64748b;background:#f8fafc;text-align:left;padding:.85rem 1rem}
+    td{padding:.85rem 1rem;border-top:1px solid #f1f5f9;font-size:.875rem;color:#334155}
+    .modal-backdrop{background:#0f172a99;backdrop-filter:blur(3px)}
+    .nav-scroll{scrollbar-width:thin}
+    .stat-icon{width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center}
+  </style>
+</head>
+<body class="min-h-screen text-slate-800">
+  <!-- LOGIN -->
+  <section id="loginScreen" class="min-h-screen flex items-center justify-center p-5 bg-slate-950">
+    <div class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 20% 20%,#0ea5e9,transparent 32%),radial-gradient(circle at 80% 80%,#6366f1,transparent 30%)"></div>
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-xl bg-sky-600 text-white grid place-items-center"><i data-lucide="boxes"></i></div>
+        <div><h1 class="text-xl font-extrabold text-slate-900">BLUMBIT</h1><p class="text-xs text-slate-500">Gestión de inventarios</p></div>
+      </div>
+      <h2 class="text-2xl font-bold">Bienvenido</h2>
+      <p class="text-sm text-slate-500 mt-1 mb-6">Ingresa tus credenciales para continuar.</p>
+      <form id="loginForm" class="space-y-4">
+        <div><label class="text-sm font-semibold block mb-1.5">Correo electrónico</label><input id="loginEmail" class="field" type="email" autocomplete="username" placeholder="admin@empresa.com" required></div>
+        <div><label class="text-sm font-semibold block mb-1.5">Contraseña</label><input id="loginPassword" class="field" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+        <p id="loginError" class="text-sm text-red-600 hidden"></p>
+        <button id="loginButton" class="btn btn-primary w-full py-3" type="submit"><i data-lucide="log-in" class="w-4 h-4"></i> Iniciar sesión</button>
+      </form>
+      <p class="text-xs text-slate-400 text-center mt-6">API: apiinventarios.blumbit.net</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="appScreen" class="hidden min-h-screen">
+    <aside id="sidebar" class="fixed z-40 inset-y-0 left-0 w-64 bg-slate-950 text-white flex flex-col -translate-x-full lg:translate-x-0 transition-transform">
+      <div class="h-20 flex items-center gap-3 px-5 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-sky-500 grid place-items-center"><i data-lucide="boxes"></i></div>
+        <div><div class="font-extrabold tracking-wide">BLUMBIT</div><div class="text-xs text-slate-400">Panel administrativo</div></div>
+        <button class="ml-auto lg:hidden text-slate-400" onclick="toggleSidebar()"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="p-4 space-y-1 overflow-y-auto nav-scroll flex-1">
+        <p class="px-3 pt-2 pb-2 text-[10px] font-bold tracking-[.18em] text-slate-500">GENERAL</p>
+        <a href="#" class="sidebar-link active" data-page="dashboard"><i data-lucide="layout-dashboard" class="w-4"></i> Dashboard</a>
+        <p class="px-3 pt-5 pb-2 text-[10px] font-bold tracking-[.18em] text-slate-500">GESTIÓN COMERCIAL</p>
+        <a href="#" class="sidebar-link" data-page="compras"><i data-lucide="shopping-cart" class="w-4"></i> Compras</a>
+        <a href="#" class="sidebar-link" data-page="ventas"><i data-lucide="shopping-bag" class="w-4"></i> Ventas</a>
+        <a href="#" class="sidebar-link" data-page="notas"><i data-lucide="file-text" class="w-4"></i> Notas</a>
+        <p class="px-3 pt-5 pb-2 text-[10px] font-bold tracking-[.18em] text-slate-500">INVENTARIO</p>
+        <a href="#" class="sidebar-link" data-page="productos"><i data-lucide="package" class="w-4"></i> Productos</a>
+        <a href="#" class="sidebar-link" data-page="categorias"><i data-lucide="tags" class="w-4"></i> Categorías</a>
+        <a href="#" class="sidebar-link" data-page="almacenes"><i data-lucide="warehouse" class="w-4"></i> Almacenes</a>
+        <p class="px-3 pt-5 pb-2 text-[10px] font-bold tracking-[.18em] text-slate-500">ADMINISTRACIÓN</p>
+        <a href="#" class="sidebar-link" data-page="sucursales"><i data-lucide="building-2" class="w-4"></i> Sucursales</a>
+        <a href="#" class="sidebar-link" data-page="usuarios"><i data-lucide="users" class="w-4"></i> Usuarios</a>
+        <a href="#" class="sidebar-link" data-page="clientes"><i data-lucide="contact" class="w-4"></i> Clientes / Proveedores</a>
+        <a href="#" class="sidebar-link" data-page="perfil"><i data-lucide="user-circle" class="w-4"></i> Mi perfil</a>
+      </nav>
+      <div class="p-4 border-t border-slate-800"><button onclick="logout()" class="sidebar-link w-full text-red-300 hover:!bg-red-950"><i data-lucide="log-out" class="w-4"></i> Cerrar sesión</button></div>
+    </aside>
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-950/50 z-30 lg:hidden"></div>
+
+    <main class="lg:ml-64 min-h-screen">
+      <header class="h-20 bg-white border-b border-slate-200 sticky top-0 z-20 flex items-center justify-between px-4 sm:px-7">
+        <div class="flex items-center gap-3"><button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100"><i data-lucide="menu"></i></button><div><p class="text-xs text-slate-400">Sistema de gestión</p><h2 id="pageTitle" class="font-bold text-lg">Dashboard</h2></div></div>
+        <div class="flex items-center gap-3"><div class="hidden sm:block text-right"><p id="headerUser" class="text-sm font-semibold">Administrador</p><p class="text-xs text-slate-400">Usuario conectado</p></div><div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 grid place-items-center font-bold" id="userAvatar">A</div></div>
+      </header>
+      <div id="pageContent" class="p-4 sm:p-7 max-w-[1600px] mx-auto"></div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><h3 id="modalTitle" class="font-bold text-lg">Formulario</h3><button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-lg"><i data-lucide="x"></i></button></div>
+      <form id="modalForm" class="p-6 space-y-4"><div id="modalFields" class="grid sm:grid-cols-2 gap-4"></div><div class="flex justify-end gap-2 pt-3"><button type="button" onclick="closeModal()" class="btn bg-slate-100 text-slate-700">Cancelar</button><button id="modalSave" class="btn btn-primary" type="submit">Guardar</button></div></form>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-xl"></div>
+
+<script>
+const API_URL = 'https://apiinventarios.blumbit.net';
+const state = { token: sessionStorage.getItem('blumbit_token') || '', user: null, page: 'dashboard', cache: {}, editingId: null, formType: null, operationItems: [] };
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = value => new Intl.NumberFormat('es-BO',{style:'currency',currency:'BOB'}).format(Number(value)||0);
+const iconRefresh = () => { if(window.lucide) lucide.createIcons(); };
+function toast(message, type='success') { const el=$('toast'); el.textContent=message; el.className=`fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-xl ${type==='error'?'bg-red-600':'bg-slate-900'}`; el.classList.remove('hidden'); setTimeout(()=>el.classList.add('hidden'),3500); }
+async function request(path, options={}) {
+  const headers={'Accept':'application/json', ...(options.body?{'Content-Type':'application/json'}:{}), ...(state.token?{'Authorization':`Bearer ${state.token}`}:{}) , ...(options.headers||{})};
+  const response=await fetch(API_URL+path,{...options,headers});
+  let data={}; const raw=await response.text(); try{data=raw?JSON.parse(raw):{}}catch{data={message:raw||'Respuesta no válida del servidor'};}
+  if(response.status===401){state.token='';sessionStorage.removeItem('blumbit_token');showLogin();throw new Error('Sesión expirada. Inicia sesión nuevamente.');}
+  if(!response.ok){const errors=data.errors?Object.values(data.errors).flat().join(' '):'';throw new Error(errors||data.message||`Error HTTP ${response.status}`);}
+  return data;
+}
+const api = {
+  get:path=>request(path),
+  post:(path,body)=>request(path,{method:'POST',body:JSON.stringify(body)}),
+  put:(path,body)=>request(path,{method:'PUT',body:JSON.stringify(body)}),
+  delete:path=>request(path,{method:'DELETE'})
+};
+function showLogin(){ $('appScreen').classList.add('hidden'); $('loginScreen').classList.remove('hidden'); }
+function showApp(){ $('loginScreen').classList.add('hidden'); $('appScreen').classList.remove('hidden'); }
+async function login(event){
+  event.preventDefault(); const button=$('loginButton'), error=$('loginError'); error.classList.add('hidden'); button.disabled=true;button.textContent='Ingresando...';
+  try{
+    const data=await api.post('/api/v1/auth/login',{email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+    const token=data.token||data.access_token||data.data?.token||data.data?.access_token;
+    if(!token) throw new Error('El login respondió correctamente, pero no se encontró el token en la respuesta. Revisa el formato JSON de tu API.');
+    state.token=token;sessionStorage.setItem('blumbit_token',token);state.user=data.user||data.data?.user||null;
+    await loadProfile(); showApp(); navigate('dashboard');
+  }catch(e){error.textContent=e.message;error.classList.remove('hidden');}
+  finally{button.disabled=false;button.innerHTML='<i data-lucide="log-in" class="w-4 h-4"></i> Iniciar sesión';iconRefresh();}
+}
+async function loadProfile(){try{const d=await api.get('/api/v1/auth/profile');state.user=d.user||d.data||d;updateUser();}catch(e){console.warn(e.message);updateUser();}}
+function updateUser(){const name=state.user?.name||state.user?.email||'Administrador';$('headerUser').textContent=name;$('userAvatar').textContent=name.charAt(0).toUpperCase();}
+async function logout(){try{await api.post('/api/v1/auth/logout',{});}catch(e){console.warn(e.message);}state.token='';state.user=null;sessionStorage.removeItem('blumbit_token');state.cache={};showLogin();}
+function toggleSidebar(){ $('sidebar').classList.toggle('-translate-x-full');$('sidebarOverlay').classList.toggle('hidden'); }
+
+const modules={
+ categorias:{title:'Categorías',endpoint:'/api/categoria',singular:'Categoría',fields:[['nombre','Nombre','text',true],['descripcion','Descripción','textarea'],['observacion','Observación','textarea']],columns:[['nombre','Nombre'],['descripcion','Descripción'],['observacion','Observación']]},
+ almacenes:{title:'Almacenes',endpoint:'/api/almacen',singular:'Almacén',fields:[['nombre','Nombre','text',true],['codigo','Código','text',true],['descripcion','Descripción','textarea'],['sucursal_id','Sucursal','select',true,'sucursales']],columns:[['nombre','Nombre'],['codigo','Código'],['descripcion','Descripción'],['sucursal_id','Sucursal']]},
+ sucursales:{title:'Sucursales',endpoint:'/api/sucursal',singular:'Sucursal',fields:[['nombre','Nombre','text',true],['direccion','Dirección','text'],['telefono','Teléfono','text'],['ciudad','Ciudad','text']],columns:[['nombre','Nombre'],['direccion','Dirección'],['telefono','Teléfono'],['ciudad','Ciudad']]},
+ productos:{title:'Productos',endpoint:'/api/producto',singular:'Producto',fields:[['nombre','Nombre','text',true],['descripcion','Descripción','textarea'],['marca','Marca','text'],['categoria_id','Categoría','select',true,'categorias'],['precio_venta_actual','Precio de venta','number',true],['estado','Estado','selectBool']],columns:[['nombre','Nombre'],['marca','Marca'],['categoria_id','Categoría'],['precio_venta_actual','Precio'],['estado','Estado']]},
+ usuarios:{title:'Usuarios',endpoint:'/api/usuario',singular:'Usuario',fields:[['name','Nombre','text',true],['email','Correo electrónico','email',true],['password','Contraseña','password']],columns:[['name','Nombre'],['email','Correo electrónico']]},
+ clientes:{title:'Clientes / Proveedores',endpoint:'/api/clienteproveedor',singular:'Cliente / Proveedor',fields:[['tipo','Tipo','selectType',true],['razon_social','Razón social','text'],['nombre_completo','Nombre completo','text'],['nro_identificacion','Nro. identificación','text'],['telefono','Teléfono','text'],['correo','Correo electrónico','email'],['estado','Estado','selectBool']],columns:[['tipo','Tipo'],['razon_social','Razón social'],['nombre_completo','Nombre completo'],['nro_identificacion','Identificación'],['telefono','Teléfono'],['correo','Correo'],['estado','Estado']]}
+};
+function normalizeList(data){if(Array.isArray(data))return data;for(const key of ['data','items','results']){if(Array.isArray(data?.[key]))return data[key];if(Array.isArray(data?.data?.[key]))return data.data[key];}return [];}
+async function fetchList(key){
+  let path=modules[key].endpoint;
+  if(key==='productos') path+='/'+''; // query defaults below
+  if(key==='productos') path=modules[key].endpoint+'?page=1&limit=100&search=';
+  if(key==='almacenes' && state.selectedSucursal) path+='?sucursal_id='+encodeURIComponent(state.selectedSucursal);
+  const data=await api.get(path);state.cache[key]=normalizeList(data);return state.cache[key];
+}
+function relationName(key,id){const list=state.cache[key]||[];const item=list.find(x=>String(x.id)===String(id));return item?.nombre||item?.name||id||'—';}
+function pageShell(title,desc,action=''){return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"><div><h1 class="text-2xl font-extrabold text-slate-900">${title}</h1><p class="text-sm text-slate-500 mt-1">${desc}</p></div>${action}</div>`;}
+function tableMarkup(key,items){
+  const mod=modules[key];return `<div class="card overflow-hidden"><div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center justify-between"><div class="relative w-full sm:max-w-xs"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i><input id="tableSearch" class="field pl-9" placeholder="Buscar ${mod.title.toLowerCase()}..." oninput="filterTable()"></div><span class="text-xs text-slate-500">${items.length} registro(s)</span></div><div class="table-wrap"><table><thead><tr>${mod.columns.map(c=>`<th>${c[1]}</th>`).join('')}<th class="text-right">Acciones</th></tr></thead><tbody id="tableBody">${items.map(item=>rowMarkup(key,item)).join('')||`<tr><td colspan="${mod.columns.length+1}" class="text-center py-12 text-slate-400">No hay registros para mostrar.</td></tr>`}</tbody></table></div></div>`;
+}
+function rowMarkup(key,item){
+ const mod=modules[key];const cells=mod.columns.map(([field])=>{let val=item[field];if(field==='categoria_id')val=relationName('categorias',val);if(field==='sucursal_id')val=relationName('sucursales',val);if(field==='precio_venta_actual')val=money(val);if(field==='estado')val=val===true||val===1||val==='1'?'<span class="text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full text-xs">Activo</span>':'<span class="text-slate-500 bg-slate-100 px-2 py-1 rounded-full text-xs">Inactivo</span>';return `<td>${field==='estado'?val:esc(val??'—')}</td>`;}).join('');
+ return `<tr data-search="${esc(JSON.stringify(item).toLowerCase())}">${cells}<td><div class="flex justify-end gap-1"><button class="p-2 rounded-lg text-sky-700 hover:bg-sky-50" title="Editar" onclick="editRecord('${key}',${Number(item.id)})"><i data-lucide="pencil" class="w-4 h-4"></i></button><button class="p-2 rounded-lg text-red-600 hover:bg-red-50" title="Eliminar" onclick="deleteRecord('${key}',${Number(item.id)})"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></td></tr>`;
+}
+function filterTable(){const q=$('tableSearch')?.value.toLowerCase()||'';document.querySelectorAll('#tableBody tr').forEach(tr=>tr.style.display=(tr.dataset.search||'').includes(q)?'':'none');}
+async function renderCrud(key){
+ const mod=modules[key];$('pageTitle').textContent=mod.title;$('pageContent').innerHTML=pageShell(mod.title,`Administra los registros de ${mod.title.toLowerCase()}.`,`<button class="btn btn-primary" onclick="openCreate('${key}')"><i data-lucide="plus" class="w-4 h-4"></i> Nuevo ${mod.singular}</button>`)+`<div id="crudTable"><div class="card p-10 text-center text-slate-400">Cargando información...</div></div>`;
+ try{if(key==='almacenes'||key==='productos'){await Promise.all(['sucursales','categorias'].map(k=>fetchList(k).catch(()=>[])));}const items=await fetchList(key);$('crudTable').innerHTML=tableMarkup(key,items);}
+ catch(e){$('crudTable').innerHTML=`<div class="card p-8 text-center"><p class="text-red-600">${esc(e.message)}</p><button class="btn btn-soft mt-4" onclick="navigate('${key}')">Reintentar</button></div>`;}
+ iconRefresh();
+}
+function fieldHtml(field,value=''){
+ const [name,label,type='text',required=false,source]=field;const req=required?'required':'';
+ if(type==='textarea')return `<div class="sm:col-span-2"><label class="block text-sm font-semibold mb-1.5">${label}</label><textarea class="field" name="${name}" rows="3">${esc(value)}</textarea></div>`;
+ if(type==='select'){const options=(state.cache[source]||[]).map(x=>`<option value="${esc(x.id)}" ${String(value)===String(x.id)?'selected':''}>${esc(x.nombre||x.name)}</option>`).join('');return `<div><label class="block text-sm font-semibold mb-1.5">${label}</label><select class="field" name="${name}" ${req}><option value="">Seleccionar...</option>${options}</select></div>`;}
+ if(type==='selectBool')return `<div><label class="block text-sm font-semibold mb-1.5">${label}</label><select class="field" name="${name}"><option value="true" ${value===false||value===0?'':'selected'}>Activo</option><option value="false" ${value===false||value===0?'selected':''}>Inactivo</option></select></div>`;
+ if(type==='selectType')return `<div><label class="block text-sm font-semibold mb-1.5">${label}</label><select class="field" name="${name}" required><option value="">Seleccionar...</option><option value="CLIENTE" ${String(value).toUpperCase()==='CLIENTE'?'selected':''}>Cliente</option><option value="PROVEEDOR" ${String(value).toUpperCase()==='PROVEEDOR'?'selected':''}>Proveedor</option></select></div>`;
+ return `<div><label class="block text-sm font-semibold mb-1.5">${label}</label><input class="field" name="${name}" type="${type}" value="${esc(value)}" ${req} ${type==='password'?'':'placeholder="'+label+'"'}></div>`;
+}
+async function openCreate(key){state.formType=key;state.editingId=null;const mod=modules[key];if(key==='almacenes'||key==='productos')await Promise.all(['sucursales','categorias'].map(k=>fetchList(k).catch(()=>[])));$('modalTitle').textContent='Nuevo '+mod.singular;$('modalFields').innerHTML=mod.fields.map(f=>fieldHtml(f)).join('');$('modal').classList.remove('hidden');$('modal').classList.add('flex');iconRefresh();}
+async function editRecord(key,id){try{state.formType=key;state.editingId=id;const mod=modules[key];if(key==='almacenes'||key==='productos')await Promise.all(['sucursales','categorias'].map(k=>fetchList(k).catch(()=>[])));const data=await api.get(`${mod.endpoint}/${id}`);const item=data.data||data; $('modalTitle').textContent='Editar '+mod.singular;$('modalFields').innerHTML=mod.fields.filter(f=>f[0]!=='password').map(f=>fieldHtml(f,item[f[0]])).join('');$('modal').classList.remove('hidden');$('modal').classList.add('flex');iconRefresh();}catch(e){toast(e.message,'error');}}
+function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('flex');$('modalForm').reset();}
+async function saveModal(e){e.preventDefault();const key=state.formType,mod=modules[key],form=new FormData($('modalForm'));const body={};for(const [k,v] of form.entries()){if(v!=='')body[k]=v;}if(body.precio_venta_actual!==undefined)body.precio_venta_actual=Number(body.precio_venta_actual);if(body.categoria_id!==undefined)body.categoria_id=Number(body.categoria_id);if(body.sucursal_id!==undefined)body.sucursal_id=Number(body.sucursal_id);if(body.estado!==undefined)body.estado=body.estado==='true';if(state.editingId&&!body.password)delete body.password;
+ try{if(state.editingId)await api.put(`${mod.endpoint}/${state.editingId}`,body);else await api.post(mod.endpoint,body);closeModal();toast('Registro guardado correctamente.');await renderCrud(key);}catch(err){toast(err.message,'error');}}
+async function deleteRecord(key,id){if(!confirm('¿Estás seguro de eliminar este registro? Esta acción no se puede deshacer.'))return;try{await api.delete(`${modules[key].endpoint}/${id}`);toast('Registro eliminado.');await renderCrud(key);}catch(e){toast(e.message,'error');}}
+
+async function renderDashboard(){
+ $('pageTitle').textContent='Dashboard';$('pageContent').innerHTML=pageShell('Dashboard','Resumen general de tu operación.')+`<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">${[['Productos','package','sky','productos'],['Categorías','tags','violet','categorias'],['Almacenes','warehouse','amber','almacenes'],['Sucursales','building-2','emerald','sucursales']].map(([t,i,c,k])=>`<div class="card p-5 flex items-center justify-between"><div><p class="text-sm text-slate-500">${t}</p><p id="stat-${k}" class="text-3xl font-extrabold mt-1">—</p></div><div class="stat-icon bg-${c}-50 text-${c}-600"><i data-lucide="${i}"></i></div></div>`).join('')}</div><div class="grid xl:grid-cols-3 gap-4"><div class="card p-6 xl:col-span-2"><h3 class="font-bold">Accesos rápidos</h3><p class="text-sm text-slate-500 mt-1 mb-5">Accede a las operaciones principales.</p><div class="grid sm:grid-cols-2 gap-3"><button onclick="navigate('productos')" class="p-4 rounded-xl border border-slate-200 hover:border-sky-400 text-left"><i data-lucide="package" class="text-sky-600 mb-2"></i><b class="block">Administrar productos</b><span class="text-xs text-slate-500">Catálogo y precios</span></button><button onclick="navigate('compras')" class="p-4 rounded-xl border border-slate-200 hover:border-sky-400 text-left"><i data-lucide="shopping-cart" class="text-emerald-600 mb-2"></i><b class="block">Registrar compra</b><span class="text-xs text-slate-500">Ingresar mercadería</span></button><button onclick="navigate('ventas')" class="p-4 rounded-xl border border-slate-200 hover:border-sky-400 text-left"><i data-lucide="shopping-bag" class="text-violet-600 mb-2"></i><b class="block">Registrar venta</b><span class="text-xs text-slate-500">Registrar salida</span></button><button onclick="navigate('almacenes')" class="p-4 rounded-xl border border-slate-200 hover:border-sky-400 text-left"><i data-lucide="warehouse" class="text-amber-600 mb-2"></i><b class="block">Administrar almacenes</b><span class="text-xs text-slate-500">Ubicaciones y sucursales</span></button></div></div><div class="card p-6"><h3 class="font-bold">Sesión actual</h3><div class="mt-5 flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 grid place-items-center font-bold text-lg">${esc((state.user?.name||'A')[0].toUpperCase())}</div><div><b>${esc(state.user?.name||'Administrador')}</b><p class="text-xs text-slate-500">${esc(state.user?.email||'')}</p></div></div><div class="mt-5 p-3 rounded-lg bg-slate-50 text-xs text-slate-500 break-all">API conectada:<br><b class="text-slate-700">${API_URL}</b></div></div></div>`;
+ iconRefresh();
+ for(const key of ['productos','categorias','almacenes','sucursales']){try{const list=await fetchList(key);const el=$('stat-'+key);if(el)el.textContent=list.length;}catch(e){const el=$('stat-'+key);if(el)el.textContent='—';}}
+}
+async function renderNotas(tipo){
+ const title=tipo==='compra'?'Compras':'Ventas';$('pageTitle').textContent=title;$('pageContent').innerHTML=pageShell(title,`Consulta las notas de ${tipo}s registradas.`,`<button class="btn btn-primary" onclick="openOperation('${tipo}')"><i data-lucide="plus" class="w-4 h-4"></i> Nueva ${tipo}</button>`)+`<div class="card p-5"><div class="flex flex-col sm:flex-row gap-3"><input id="noteSearch" class="field sm:max-w-xs" placeholder="Filtrar por tipo..." value="${tipo}" oninput="filterNotes()"><button class="btn btn-soft" onclick="loadNotes('${tipo}')"><i data-lucide="refresh-cw" class="w-4"></i> Actualizar</button></div><div id="notesTable" class="mt-4 text-sm text-slate-500">Cargando notas...</div></div>`;
+ await loadNotes(tipo);iconRefresh();
+}
+async function loadNotes(tipo){try{const data=await api.get('/api/nota?tipo_nota='+tipo);const items=normalizeList(data);$('notesTable').innerHTML=items.length?`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tipo</th><th>Fecha</th><th>Cliente/proveedor</th><th>Detalle</th></tr></thead><tbody>${items.map(n=>`<tr><td>#${esc(n.id)}</td><td>${esc(n.tipo_nota||tipo)}</td><td>${esc(n.created_at||n.fecha||'—')}</td><td>${esc(n.clienteproveedor?.nombre||n.clienteproveedor_id||'—')}</td><td>${esc(n.observaciones||'—')}</td></tr>`).join('')}</tbody></table></div>`:'No se encontraron notas.';}catch(e){$('notesTable').innerHTML=`<span class="text-red-600">${esc(e.message)}</span><p class="text-xs mt-2">Verifica la estructura de respuesta del endpoint /api/nota.</p>`;}}
+function filterNotes(){const q=$('noteSearch').value.toLowerCase();document.querySelectorAll('#notesTable tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');}
+async function openOperation(tipo){
+ try{const [productos,almacenes,clientes]=await Promise.all([fetchList('productos'),fetchList('almacenes'),fetchList('clientes')]);state.operationItems=[];$('modalTitle').textContent=tipo==='compra'?'Registrar compra':'Registrar venta';
+ const tipoPermitido=tipo==='compra'?'PROVEEDOR':'CLIENTE';
+ const opcionesClientes=clientes.filter(c=>String(c.tipo).toUpperCase()===tipoPermitido && c.estado!==false && c.estado!==0).map(c=>`<option value="${c.id}">${esc(c.razon_social||c.nombre_completo||('Registro #'+c.id))} — ${esc(c.nro_identificacion||'')}</option>`).join('');
+ $('modalFields').innerHTML=`<div><label class="block text-sm font-semibold mb-1.5">${tipo==='compra'?'Proveedor':'Cliente'}</label><select class="field" name="clienteproveedor_id" required><option value="">Seleccionar ${tipo==='compra'?'proveedor':'cliente'}...</option>${opcionesClientes}</select></div><div><label class="block text-sm font-semibold mb-1.5">Tipo de operación</label><input class="field bg-slate-50" value="${tipo==='compra'?'Compra / ingreso':'Venta / salida'}" disabled></div><div class="sm:col-span-2 border-t pt-4"><h4 class="font-bold mb-3">Agregar productos</h4><div class="grid sm:grid-cols-2 gap-3"><select id="opProduct" class="field"><option value="">Seleccionar producto...</option>${productos.map(p=>`<option value="${p.id}">${esc(p.nombre)} — ${money(p.precio_venta_actual)}</option>`).join('')}</select><select id="opWarehouse" class="field"><option value="">Seleccionar almacén...</option>${almacenes.map(a=>`<option value="${a.id}">${esc(a.nombre)} (${esc(a.codigo)})</option>`).join('')}</select><input id="opQty" class="field" type="number" min="1" value="1" placeholder="Cantidad"><input id="opPrice" class="field" type="number" min="0" step="0.01" placeholder="Precio unitario"></div><button type="button" onclick="addOperationItem('${tipo}')" class="btn btn-soft mt-3"><i data-lucide="plus" class="w-4"></i> Agregar al detalle</button><div id="opItems" class="mt-4"></div></div>`;
+ state.formType='operation-'+tipo;state.editingId=null;$('modal').classList.remove('hidden');$('modal').classList.add('flex');iconRefresh();
+ }catch(e){toast('No se pudieron cargar productos/almacenes: '+e.message,'error');}
+}
+function addOperationItem(tipo){const productId=$('opProduct').value,warehouseId=$('opWarehouse').value,qty=Number($('opQty').value),price=Number($('opPrice').value);const product=(state.cache.productos||[]).find(p=>String(p.id)===productId);if(!productId||!warehouseId||qty<=0||!Number.isFinite(price)||price<0){toast('Completa producto, almacén, cantidad y precio.','error');return;}state.operationItems.push({producto_id:Number(productId),almacen_id:Number(warehouseId),cantidad:qty,tipo_movimiento:tipo==='compra'?'ingreso':'salida',precio_unitario:price,observaciones:'NINGUNO',nombre:product?.nombre||'Producto'});renderOperationItems();$('opProduct').value='';$('opQty').value=1;$('opPrice').value='';}
+function renderOperationItems(){const el=$('opItems');if(!state.operationItems.length){el.innerHTML='<p class="text-sm text-slate-400">Aún no agregaste productos.</p>';return;}el.innerHTML=`<div class="table-wrap border rounded-xl"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead><tbody>${state.operationItems.map((it,i)=>`<tr><td>${esc(it.nombre)}</td><td>${it.cantidad}</td><td>${money(it.precio_unitario)}</td><td>${money(it.cantidad*it.precio_unitario)}</td><td><button type="button" class="text-red-600" onclick="removeOperationItem(${i})"><i data-lucide="trash-2" class="w-4"></i></button></td></tr>`).join('')}</tbody></table></div><div class="text-right font-bold mt-3">Total: ${money(state.operationItems.reduce((s,x)=>s+x.cantidad*x.precio_unitario,0))}</div>`;iconRefresh();}
+function removeOperationItem(i){state.operationItems.splice(i,1);renderOperationItems();}
+async function saveOperation(e){e.preventDefault();const tipo=state.formType.split('-')[1];if(!state.operationItems.length){toast('Agrega al menos un producto.','error');return;}const id=Number(new FormData($('modalForm')).get('clienteproveedor_id'));try{await api.post('/api/nota',{tipo_nota:tipo,clienteproveedor_id:id,movimientos:state.operationItems.map(({nombre,...item})=>item)});closeModal();toast('Nota de '+tipo+' registrada correctamente.');await renderNotas(tipo);}catch(err){toast(err.message,'error');}}
+async function renderProfile(){ $('pageTitle').textContent='Mi perfil';$('pageContent').innerHTML=pageShell('Mi perfil','Información de la cuenta autenticada.')+`<div class="card p-6 max-w-2xl"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-sky-100 text-sky-700 grid place-items-center text-2xl font-bold">${esc((state.user?.name||'A')[0].toUpperCase())}</div><div><h3 class="font-bold text-lg">${esc(state.user?.name||'Usuario')}</h3><p class="text-sm text-slate-500">${esc(state.user?.email||'')}</p></div></div><div class="mt-6 grid sm:grid-cols-2 gap-4"><div class="bg-slate-50 rounded-xl p-4"><p class="text-xs text-slate-500">Nombre</p><b>${esc(state.user?.name||'—')}</b></div><div class="bg-slate-50 rounded-xl p-4"><p class="text-xs text-slate-500">Correo</p><b>${esc(state.user?.email||'—')}</b></div></div><button onclick="loadProfile().then(renderProfile)" class="btn btn-soft mt-5"><i data-lucide="refresh-cw" class="w-4"></i> Actualizar perfil</button></div>`;iconRefresh();}
+async function navigate(page){state.page=page;document.querySelectorAll('.sidebar-link[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));$('sidebar').classList.add('-translate-x-full');$('sidebarOverlay').classList.add('hidden');if(page==='dashboard')return renderDashboard();if(modules[page])return renderCrud(page);if(page==='compras')return renderNotas('compra');if(page==='ventas')return renderNotas('venta');if(page==='notas')return renderNotas('venta');if(page==='perfil')return renderProfile();}
+$('loginForm').addEventListener('submit',login);
+$('modalForm').addEventListener('submit',e=>state.formType?.startsWith('operation-')?saveOperation(e):saveModal(e));
+document.querySelectorAll('.sidebar-link[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate(a.dataset.page);}));
+window.addEventListener('DOMContentLoaded',async()=>{iconRefresh();if(state.token){try{await loadProfile();showApp();await navigate('dashboard');}catch(e){showLogin();}}});
+</script>
+</body>
+</html>
