@@ -3,7 +3,7 @@ blade
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Comprobante de Compra</title>
+    <title>Comprobante de {{$data->tipo_nota}}</title>
 
     <style>
         @page {
@@ -210,7 +210,7 @@ blade
 
             <td width="45%">
                 <div class="document-title">
-                    COMPROBANTE DE COMPRA
+                    COMPROBANTE DE {{$data->tipo_nota}}
                 </div>
 
                 <div class="document-number">
@@ -329,7 +329,7 @@ blade
         <table class="total-table">
             <tr>
                 <td class="total-label">
-                    TOTAL COMPRA
+                    TOTAL {{$data->tipo_nota}}
                 </td>
 
                 <td class="total-value">
@@ -362,7 +362,7 @@ blade
 
             <td width="50%">
                 <span class="label">Tipo de movimiento:</span>
-                <span class="badge">COMPRA</span>
+                <span class="badge">{{$data->tipo_nota}}</span>
             </td>
         </tr>
     </table>

@@ -1,7 +1,7 @@
-GET http://127.0.0.1:8000/api/nota
+GET http://127.0.0.1:8000/api/nota?tipo_nota=venta
 Accept: application/json
 Content-Type: application/json
-Authorization: Bearer 13|fZc9lzoLCHphYb4qX1BxE0OF9370V8mB7Ohu4rRef1f02768
+Authorization: Bearer 14|wy1cEqAfibeMnsWYTveqYthowAyONWu7eD9iEvMS19a343aa
 
 ### Compra
 POST http://127.0.0.1:8000/api/nota
